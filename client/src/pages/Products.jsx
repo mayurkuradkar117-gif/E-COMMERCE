@@ -40,18 +40,17 @@ const Products = () => {
     <div className="space-y-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <h1 className="text-5xl font-black italic tracking-tighter">THE COLLECTION</h1>
-        
+
         <div className="flex items-center space-x-4 overflow-x-auto pb-4 md:pb-0 scrollbar-hide">
           <Filter className="text-gray-500 mr-2" size={20} />
           {categories.map(cat => (
             <button
               key={cat}
               onClick={() => setCategory(cat)}
-              className={`px-6 py-2 rounded-full border text-sm font-bold uppercase tracking-widest transition-all ${
-                category === cat 
-                ? 'bg-blue-500 border-blue-500 text-white shadow-lg shadow-blue-500/30' 
-                : 'border-white border-opacity-10 hover:bg-white hover:bg-opacity-5'
-              }`}
+              className={`px-6 py-2 rounded-full border text-sm font-bold uppercase tracking-widest transition-all ${category === cat
+                  ? 'bg-blue-500 border-blue-500 text-white shadow-lg shadow-blue-500/30'
+                  : 'border-white border-opacity-10 hover:bg-white hover:bg-opacity-5'
+                }`}
             >
               {cat}
             </button>
@@ -70,8 +69,8 @@ const Products = () => {
           {filteredProducts.map(product => (
             <div key={product._id} className="glass-card group overflow-hidden flex flex-col">
               <Link to={`/product/${product._id}`} className="block h-72 overflow-hidden relative">
-                <img 
-                  src={product.image} 
+                <img
+                  src={product.image}
                   alt={product.name}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
@@ -81,7 +80,7 @@ const Products = () => {
                 </div>
               </Link>
 
-              <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
+              <div className="p-6 flex-grow flex flex-col justify-between space-y-5">
                 <div>
                   <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">{product.category}</span>
                   <Link to={`/product/${product._id}`}>
@@ -90,10 +89,10 @@ const Products = () => {
                     </h3>
                   </Link>
                 </div>
-                
+
                 <div className="flex items-center justify-between mt-auto pt-4 border-t border-white border-opacity-5">
                   <span className="text-2xl font-black">${product.price}</span>
-                  <button 
+                  <button
                     onClick={() => addToCart(product)}
                     className="p-3 bg-blue-500 rounded-xl hover:bg-blue-600 shadow-lg shadow-blue-500/20 active:scale-95 transition-all text-white"
                   >
